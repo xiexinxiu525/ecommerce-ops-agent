@@ -1,6 +1,8 @@
 # E-commerce Operations Analysis Agent
 
-電商營運分析與決策輔助 Agent　｜　v3.0.0　｜　[線上展示](https://xiexinxiu525.github.io/ecommerce-ops-agent/web/)　｜　[版本紀錄](CHANGELOG.md)
+電商營運分析與決策輔助 Agent　｜　v3.0.0　｜　[版本紀錄](CHANGELOG.md)
+　
+[線上展示]: https://xiexinxiu525.github.io/ecommerce-ops-agent/web/
 
 > 作品展示，全部使用模擬資料。線上展示為離線模式（規則式判斷）；AI 自主判斷需在 Claude 中開啟。
 
