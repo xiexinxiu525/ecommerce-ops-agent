@@ -30,7 +30,7 @@ button,input,summary{font:inherit}button{min-height:44px;padding:8px 16px;border
 nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:4px;padding:0 max(5vw,16px)}nav a{flex:none;color:var(--ink);text-decoration:none;padding:12px 12px;font-size:15px}nav a:hover{color:var(--blue)}
 </style>
 <header class="band hero"><div class="in">
-<div class="top"><strong>電商營運分析與決策輔助 Agent</strong><small>v3.0.0。作品展示，全部為模擬資料。資料截至 2026-12-14</small></div>
+<div class="top"><strong>電商營運分析與決策輔助 Agent</strong><small>v3.1.0。作品展示，全部為模擬資料。資料截至 2026-12-14</small></div>
 <h1 id="head"></h1>
 <div class="chips" id="chips"></div>
 <form id="form"><input type="text" id="q" maxlength="300" autocomplete="off" aria-label="輸入營運問題" placeholder="交給 Agent 一個營運問題，例如：為什麼最近可能會出現產能不足？"><button id="go">開始分析</button></form>
@@ -42,6 +42,24 @@ nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid
 .ask{background:var(--soft)}.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{font-size:15px}
 .qa{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:18px 48px}.qa+.qa{border-top:1px solid var(--mut);padding-top:28px}.qa>.q{grid-column:1/-1;font-size:clamp(22px,2.6vw,30px);line-height:1.3}.qa .a{white-space:pre-line;margin-top:8px}.qa small{display:block;margin-top:8px}
 .steps{list-style:none;margin:12px 0 0;padding:0;display:grid}.steps li{position:relative;padding:0 0 16px 28px}.steps li::before{box-sizing:border-box;content:"";position:absolute;left:4px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--blue)}.steps li:not(:last-child)::after{content:"";position:absolute;left:9px;top:23px;bottom:-5px;width:2px;background:var(--line)}.steps .d::before{background:var(--soft);border:3px solid var(--hot)}.steps .d{font-weight:500}.steps span,.steps em{display:block;font-style:normal;font-size:15px;line-height:1.5}.steps span{color:var(--mut)}
+.vh{display:grid;gap:6px;margin-top:10px}.vh p{font-size:19px;line-height:1.45;font-weight:700;margin:0}
+.vz{display:grid;gap:14px;margin-top:16px}.vc{background:var(--bg);border-radius:10px;padding:16px 18px}.vc h4{margin:0;font-size:17px;line-height:1.35}.vc h5{margin:16px 0 4px;font-size:15px}.vs{font-size:14px;color:var(--mut);margin:4px 0 0;max-width:none}.vs.center{text-align:center;margin-top:6px}
+.vl{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--mut);margin:8px 0 4px}.vl i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--blue)}.vl i.g{background:#a9b3c9}.vl i.hot,.vl i.over{background:var(--hot)}.vl i.o{background:#e76624}.vl i.some{background:color-mix(in srgb,var(--blue) 45%,var(--bg))}.vl i.none{background:var(--soft);outline:1px solid var(--line)}.vl i.line{height:3px;border-radius:0;background:var(--ink);vertical-align:3px}.vl i.wh{width:3px;height:13px;border-radius:0;background:var(--ink);opacity:.55}
+.vr{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:7px 0;border-top:1px solid var(--line);font-size:15px;font-variant-numeric:tabular-nums}.vr:first-of-type{border-top:0}.vlb small,.vv small{display:block;font-size:13px;color:var(--mut)}.vv{text-align:right;white-space:nowrap}
+.vt i,.stk i{display:block;height:10px;border-radius:0 4px 4px 0;background:var(--blue)}.vt i.g,.stk i.g{background:#a9b3c9}.vt i.hot,.stk i.hot{background:var(--hot)}.vt i.o,.stk i.o{background:#e76624}.pair{display:grid;gap:3px}.pair i{height:8px}
+.ch{display:inline-block;font-style:normal;font-size:13px;font-weight:700;padding:1px 8px;margin-left:6px;border-radius:99px;background:var(--soft);color:var(--ink)}.ch.up{background:color-mix(in srgb,var(--good) 16%,var(--bg));color:var(--good)}.ch.dn{background:color-mix(in srgb,var(--bad) 14%,var(--bg));color:var(--bad)}
+.vk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}.vk div{display:grid;gap:2px}.vk span{font-size:13px;color:var(--mut)}.vk b{font-size:24px;line-height:1.2;font-variant-numeric:tabular-nums}.vk em{font-style:normal;font-size:14px;color:var(--mut)}.vk em.up{color:var(--good)}.vk em.dn{color:var(--bad)}.vk small{font-size:13px;color:var(--mut)}.vk .warn b{color:var(--bad)}
+.vbig{display:flex;align-items:flex-end;gap:14px;margin:12px 0 8px;flex-wrap:wrap}.vbig div{display:grid}.vbig span{font-size:13px;color:var(--mut)}.vbig b{font-size:30px;line-height:1.1}.vbig .arr{font-size:24px;color:var(--mut)}.vbig small{color:var(--mut);padding-bottom:4px}b.neg{color:var(--bad)}b.pos{color:var(--good)}
+.vcol{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:10px}.vcol .c{display:grid;gap:2px;text-align:center;font-variant-numeric:tabular-nums}.plot{position:relative;height:170px;border-bottom:1px solid var(--line)}.plot i{position:absolute;bottom:0;left:22%;right:22%;background:var(--blue);border-radius:4px 4px 0 0}.plot i.hot{background:var(--hot)}.plot u{position:absolute;left:50%;width:2px;margin-left:-1px;background:var(--ink);opacity:.55}.plot s{position:absolute;left:4%;right:4%;height:0;border-top:3px solid var(--ink)}.vcol b{font-size:15px}.vcol span{font-size:13px;color:var(--mut);line-height:1.3}
+.vp{overflow-x:auto;margin-top:10px}.vph,.vpr{display:grid;grid-template-columns:minmax(8.5em,1.6fr) repeat(7,minmax(40px,1fr)) minmax(5.5em,auto);gap:4px;align-items:center;min-width:560px}.vph span{font-size:13px;color:var(--mut);text-align:center}.vpr{padding:4px 0}.vpr .lb{font-size:15px;font-weight:700}.vpr .lb small{display:block;font-weight:400;font-size:13px;color:var(--mut)}
+.cell{text-align:center;font-size:13px;font-variant-numeric:tabular-nums;padding:9px 0;border-radius:6px;background:var(--soft);color:var(--mut)}.cell.some{background:color-mix(in srgb,var(--blue) 45%,var(--bg));color:var(--ink)}.cell.over{background:color-mix(in srgb,var(--hot) calc(35% + var(--a)*65%),var(--bg));color:#fff;font-weight:700}.vpr.fin{background:color-mix(in srgb,var(--good) 12%,var(--bg));border-radius:8px;padding:4px}.vpr .mx{text-align:right}
+.vf{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}.vf:first-of-type{border-top:0}.fp{position:relative;height:30px}.fp s{position:absolute;top:0;bottom:0;width:0;border-left:2px solid var(--mut)}.fp u{position:absolute;top:14px;height:3px;background:var(--hot);opacity:.6}.fp i{position:absolute;top:9px;width:13px;height:13px;margin-left:-6.5px;border-radius:50%;background:var(--hot);box-shadow:0 0 0 2px var(--bg)}.fp i.g{background:#a9b3c9;top:9px}
+.stk{display:flex;gap:2px;margin-top:12px}.stk i{height:16px;border-radius:3px}.vk.three b{font-size:21px}
+.va{margin-top:16px;background:var(--bg);border-radius:10px;padding:14px 18px;border-left:4px solid var(--hot)}.va h4{margin:0 0 6px;font-size:17px}.va ol{margin:0;padding-left:1.4em;display:grid;gap:6px}
+.vtx{margin-top:12px}
+.raw>div{display:grid;gap:18px;padding:4px 0 12px}.raw button{margin-bottom:12px}.rt h5{margin:0;font-size:16px}.rt h5 code{margin-left:8px;font-size:13px;font-weight:400;color:var(--mut)}.rt h6{margin:12px 0 2px;font-size:14px;color:var(--mut);font-weight:500}
+.rtb{font-size:14px;margin-top:6px}.rtb th,.rtb td{text-align:left;padding:7px 12px 7px 0}.rtb td{white-space:normal;min-width:4.5em}.rtb td.n,.rtb th.n{text-align:right;white-space:nowrap}.rtb td.d{white-space:nowrap}.rtb th{white-space:nowrap}
+@media(max-width:560px){.vr,.vf{grid-template-columns:minmax(0,1fr) auto}.vr .vt,.vf .fp{grid-column:1/-1;grid-row:2}.vk{grid-template-columns:repeat(2,minmax(0,1fr))}.vcol .c span{font-size:12px}.plot{height:140px}}
 .chk{list-style:none;margin:16px 0 0;padding:0;font-size:15px}.chk .ok{color:var(--good)}.chk .no{color:var(--bad);font-weight:700}
 .qa details{background:var(--bg);border-radius:8px;padding:4px 14px;margin-top:12px}.qa summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-size:15px}.qa pre{margin:0 0 12px;font:13px/1.6 ui-monospace,Consolas,monospace;overflow:auto;max-height:260px}
 @media(max-width:760px){.qa{grid-template-columns:minmax(0,1fr)}}
@@ -143,7 +161,7 @@ window.__risk=risk;
 // ---------- 工具：問答只能從這裡取數 ----------
 const idx=s=>{const i=D.days.indexOf(s);if(i<0)throw Error('日期必須在 '+D.days[0]+' 到 '+D.days[LAST]+' 之間');return i};
 const R=(m)=>Object.fromEntries(Object.entries(m).filter(e=>e[1]!=null).map(([k,v])=>[k,/率/.test(k)?pc(v):k=='訂單數'?f0(v):'NT$'+f0(v)]));
-const chg=(a,b)=>Object.fromEntries(Object.keys(a).filter(k=>a[k]!=null).map(k=>[k,/率/.test(k)?((a[k]-b[k])*100).toFixed(1)+' 個百分點':((a[k]/b[k]-1)*100).toFixed(1)+'%']));
+const chg=(a,b)=>Object.fromEntries(Object.keys(a).filter(k=>a[k]!=null&&b[k]!=null&&(/率/.test(k)||b[k]!=0)).map(k=>[k,/率/.test(k)?((a[k]-b[k])*100).toFixed(1)+' 個百分點':((a[k]/b[k]-1)*100).toFixed(1)+'%']));
 const T={
  get_kpis:{n:'KPI 分析',d:'取得一段期間的整體 KPI，並與前一段等長期間比較；單日則與上週同日比較',p:{start:'s',end:'s'},f({start,end}){const i=idx(start),j=idx(end);if(i>j)throw Error('開始日晚於結束日');const m=met(raw(i,j)),n=j-i+1,o={期間:start+' 至 '+end,指標:R(m)};const g=n==1?7:n;if(i-g>=0){const b=met(raw(i-g,i-g+n-1));o.前期=n==1?D.days[i-g]+'（上週同日）':D.days[i-g]+' 至 '+D.days[i-1];o.前期指標=R(b);o.變化=chg(m,b)}return o}},
  get_breakdown:{n:'通路與品類拆解',d:'依「通路」「品類」或「地區」拆解一段期間的指標',p:{start:'s',end:'s',by:'s'},f({start,end,by}){const i=idx(start),j=idx(end),g=DIM[by];if(!g)throw Error('by 只能是 通路、品類、地區');const n=j-i+1,b=n==1?7:n;return{期間:start+' 至 '+end,依:by,比較基準:i-b>=0?(n==1?D.days[i-b]+'（上週同日）':D.days[i-b]+' 至 '+D.days[i-1]):'無',資料:Object.fromEntries(Object.entries(g).map(([k,v])=>{const m=met(raw(i,j,v)),o=R(m);if(i-b>=0)o.淨營收變化=chg(m,met(raw(i-b,i-b+n-1,v))).淨營收;return[k,o]}))}}},
@@ -217,6 +235,63 @@ function check(txt,ev){const nums=s=>(s.replace(/\d{4}-\d\d-\d\d/g,' ').replace(
 function evaluate(txt,ev,plan){const c=check(txt,ev),out=[];out.push([!c.miss.length,c.miss.length?`有數字對不到工具結果：${c.miss.join('、')}`:`${c.n} 個數字都能對回工具結果`]);
  if(plan){const miss=plan.filter(t=>!ev.some(e=>e.工具==t));out.push([!miss.length,miss.length?'計畫中的工具尚未執行：'+miss.map(t=>T[t]?.n||t).join('、'):'計畫中的工具都已執行'])}
  const adv=(txt.split(/建議\s*[\n：:]/).pop()||'').match(/加開\s*(\d+)/g);if(adv&&/建議/.test(txt)){const ok=adv.every(x=>ev.some(e=>e.工具=='simulate_capacity'&&[e.參數.weekday_add,e.參數.weekend_add].includes(num(x))))&&ev.some(e=>e.工具=='simulate_capacity'&&(e.參數.weekday_add||e.參數.weekend_add)&&num(lateMax(e.結果).無法隔日出貨機率)<=BAD());out.push([ok,ok?`加開方案已重新模擬，風險在店家上限 ${RU.risk}% 以內`:'加開方案沒有通過模擬驗證'])}return out}
+// ---------- 分析結果的圖表：每種工具結果畫成最適合的圖，數值一律先跳脫 ----------
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const V=s=>{s=String(s??'');const m=s.match(/\d[\d,]*(?:\.\d+)?/);if(!m)return NaN;let v=+m[0].replace(/,/g,'');if(/萬/.test(s.slice(m.index)))v*=1e4;if(/[−-]/.test(s.slice(0,m.index)))v=-v;return v};
+const W=v=>(v<0?'−':'')+'NT$'+(Math.abs(v)/1e4).toFixed(1)+' 萬',pct=(v,m)=>m>0?Math.max(.8,Math.min(100,Math.abs(v)/m*100)):0;
+const card=(t,s,b,lg)=>`<section class="vc"><h4>${esc(t)}</h4>${s?`<p class="vs">${esc(s)}</p>`:''}${lg?`<div class="vl">${lg.map(([c,l])=>`<span><i class="${c}"></i>${esc(l)}</span>`).join('')}</div>`:''}${b}</section>`;
+const chip=(t,c)=>t?`<em class="ch ${c||''}">${esc(t)}</em>`:'';
+const row=(l,bar,val,sub)=>`<div class="vr"><span class="vlb">${esc(l)}${sub?`<small>${esc(sub)}</small>`:''}</span><div class="vt">${bar}</div><span class="vv">${val}</span></div>`;
+const bar=(w,c)=>`<i class="${c||''}" style="width:${w}%"></i>`;
+const VIZ={
+ get_kpis(r){const K=['淨營收','訂單數','客單價','毛利率','轉換率','退款率'],bad=k=>k=='退款率';
+  return card(`${r.期間} 的整體表現`,r.前期?`箭頭為與 ${r.前期} 相比`:'',`<div class="vk">${K.filter(k=>r.指標[k]).map(k=>{const c=r.變化?.[k],up=V(c)>0,flat=!c||Math.abs(V(c))<.05,good=bad(k)?!up:up,low=k=='毛利率'&&V(r.指標[k])<RU.margin;
+   return`<div class="${low?'warn':''}"><span>${k}</span><b>${esc(k=='淨營收'?W(V(r.指標[k])):r.指標[k])}</b>${c?`<em class="${flat?'':good?'up':'dn'}">${flat?'持平':(up?'▲ ':'▼ ')+esc(String(c).replace('-',''))}</em>`:''}${k=='毛利率'?`<small>${low?'低於':'達到'}目標 ${RU.margin}%</small>`:''}</div>`}).join('')}</div>`)},
+ get_breakdown(r){const E=Object.entries(r.資料).map(([k,v])=>({k,v,n:V(v.淨營收),c:v.淨營收變化})).sort((a,b)=>b.n-a.n),mx=E[0]?.n||1;
+  return card(`各${r.依}的淨營收`,`${r.期間}${r.比較基準!='無'?`；標籤為與 ${r.比較基準} 相比`:''}`,E.map(x=>row(x.k,bar(pct(x.n,mx)),`${esc(W(x.n))} ${x.c?chip((V(x.c)>0?'▲ ':'▼ ')+String(x.c).replace('-',''),Math.abs(V(x.c))>=RU.rev?(V(x.c)>0?'up':'dn'):''):''}`,`${x.v.訂單數} 筆，退款 ${x.v.退款率}`)).join(''))},
+ get_order_trend(r){const E=Object.entries(r.各通路),mx=Math.max(...E.flatMap(([,v])=>[V(v.日均),V(v.基準日均)]),1),g=V(r.平常日變化);
+  return card(`平常日訂單${r.判定}：${r.平常日變化}`,`排除檔期與優惠券的日子，與先前 8 週同星期比較；變化超過 ±${RU.drop}% 才算上升或下降`,
+   `<div class="vbig"><div><span>基準</span><b>${esc(r.基準日均)}</b></div><div class="arr">→</div><div><span>近 7 天</span><b class="${g<-RU.drop?'neg':g>RU.drop?'pos':''}">${esc(r.近7天平常日均)}</b></div><small>筆／天</small></div>`+
+   E.map(([k,v])=>{const d=V(v.變化);return row(k,`<div class="pair">${bar(pct(V(v.基準日均),mx),'g')}${bar(pct(V(v.日均),mx),d<-RU.drop?'hot':'')}</div>`,`${esc(v.日均)} 筆 ${chip(v.變化,d<-RU.drop?'dn':d>RU.drop?'up':'')}`)}).join(''),[['g','基準'],['b','近 7 天'],['hot','下降超過門檻']])},
+ get_forecast(r){const P=r.預測,mx=Math.max(...P.flatMap(p=>[V(p.上限),V(p.現有產能)]))*1.12,h=v=>v/mx*100;
+  return card(`未來 7 天預測 ${r.七日合計} 筆訂單`,`${P.filter(p=>V(p.預測訂單)>V(p.現有產能)).map(p=>md(p.日期)).join('、')||'沒有'} 超過當日出貨產能`,
+   `<div class="vcol">${P.map(p=>{const o=V(p.預測訂單)>V(p.現有產能);return`<div class="c" title="${esc(`${md(p.日期)} 預測 ${p.預測訂單}，區間 ${p.下限} 到 ${p.上限}，產能 ${p.現有產能}`)}"><div class="plot"><i class="${o?'hot':''}" style="height:${h(V(p.預測訂單))}%"></i><u style="bottom:${h(V(p.下限))}%;height:${h(V(p.上限))-h(V(p.下限))}%"></u><s style="bottom:${h(V(p.現有產能))}%"></s></div><b>${esc(p.預測訂單)}</b><span>${esc(md(p.日期))}（${esc(p.星期)}）${p.檔期?'<br>檔期':''}</span></div>`}).join('')}</div>`,[['b','預測訂單'],['hot','超過產能'],['line','當日產能'],['wh','80% 區間']])},
+ simulate_capacity(L){const tg=V(L.at(-1).目標延誤風險),days=L[0].每日.map(d=>d.日期);
+  return card(`加開方案比較：目標每天延誤風險 ${tg}% 以下`,'每一格是當天無法隔日出貨的機率；由上到下是 Agent 依序試算的方案',
+   `<div class="vp"><div class="vph"><span></span>${days.map(d=>`<span>${esc(md(d))}</span>`).join('')}<span>最高</span></div>${L.map((r,i)=>{const m=Math.max(...r.每日.map(d=>V(d.無法隔日出貨機率))),ok=m<=tg,s=r.設定;
+   return`<div class="vpr ${i==L.length-1&&ok?'fin':''}"><span class="lb">${i?'方案 '+i:'不加開'}<small>平日 +${esc(s.平日加開)}、週末 +${esc(s.週末加開)}${s.需求變化!='0%'?`，需求 ${esc(s.需求變化)}`:''}</small></span>${r.每日.map(d=>{const v=V(d.無法隔日出貨機率);return`<span class="cell ${v>tg?'over':v>0?'some':''}" style="--a:${Math.min(1,v/100)}" title="${esc(`${md(d.日期)}：訂單 ${d.預測訂單}、產能 ${d.產能}、積壓 ${d.預期積壓}`)}">${esc(d.無法隔日出貨機率)}</span>`}).join('')}<span class="mx">${chip(ok?'✓ 達標':'✗ 未達標',ok?'up':'dn')}</span></div>`}).join('')}</div>`,[['over','超過目標'],['some','低於目標'],['none','0%']])},
+ get_coupons(r){const C=r.券.map(c=>{const[l,h]=String(c.增量毛利95區間).split('至').map(V);return{c,g:V(c.增量毛利),l,h,u:V(c.用券訂單毛利)}}),lo=Math.min(0,...C.map(x=>x.l))*1.1,hi=Math.max(...C.flatMap(x=>[x.h,x.u]))*1.08,x=v=>(v-lo)/(hi-lo)*100;
+  return card('優惠券真正多賺的毛利','和沒拿到券的對照組比較；線段跨過「損益兩平」代表分不出賺賠',C.map(o=>`<div class="vf"><span class="vlb">${esc(o.c.內容)}<small>${esc(o.c.代碼)}，使用率 ${esc(o.c.使用率)}，折扣率 ${esc(o.c.平均折扣率||'—')}</small></span><div class="fp"><s style="left:${x(0)}%"></s><u style="left:${x(o.l)}%;width:${x(o.h)-x(o.l)}%"></u><i class="g" style="left:${x(o.u)}%" title="只看用券訂單：${esc(o.c.用券訂單毛利)}"></i><i style="left:${x(o.g)}%"></i></div><span class="vv"><b class="${o.g<0?'neg':''}">${esc(o.c.增量毛利)}</b>${chip(o.c.判定.replace('，統計顯著',''),/虧/.test(o.c.判定)?'dn':/帶來/.test(o.c.判定)?'up':'')}</span></div>`).join('')+'<p class="vs center">↑ 中間的直線為損益兩平</p>',[['hot','增量毛利'],['wh','95% 區間'],['g','只看用券訂單（高估）']])},
+ get_anomalies(r){if(!r.異常.length)return card('沒有偵測到異常','各通路轉換率與各品類退款率都在平常範圍內','');
+  return card(`偵測到 ${r.異常.length} 個異常訊號`,'灰色為平常水準，粉紅色為實際值；只是需要查證的訊號，不代表已找到原因',r.異常.map(a=>{const x=V(a.實際),b=V(a.基準),m=Math.max(x,b);return row(`${a.範圍} ${a.類型}`,`<div class="pair">${bar(pct(b,m),'g')}${bar(pct(x,m),'hot')}</div>`,`${esc(a.實際)}<small>平常 ${esc(a.基準)}</small>${chip((a.類型=='退款率'?'多 ':'少 ')+a.估計影響訂單+(a.類型=='退款率'?' 筆退款':' 筆訂單'),'dn')}`,a.日期)}).join(''),[['g','平常水準'],['hot','實際']])},
+ get_top_days(r){const A=[...r.最高.map(x=>({...x,t:1})),...r.最低.map(x=>({...x,t:0}))],mx=Math.max(...A.map(x=>V(x.訂單數)));
+  return card('訂單最高與最低的日子','',A.map(x=>row(lab(x.日期),bar(pct(V(x.訂單數),mx),x.t?'hot':''),`${esc(x.訂單數)} 筆${x.檔期?chip('檔期'):''}`)).join(''),[['hot','最高三天'],['b','最低三天']])},
+ get_data_quality(r){const raw=V(r.原始列數),ok=V(r.清理後列數),q=V(r.隔離列數),dup=raw-ok-q,cat=s=>/隔離/.test(s)?['hot','隔離']:/移除/.test(s)?['o','移除']:/標記/.test(s)?['g','標記']:['','修正'],L=r.紀錄.map(x=>({...x,v:V(x.列數),c:cat(x.處理)})).sort((a,b)=>b.v-a.v),mx=L[0]?.v||1;
+  return card(`${(ok/raw*100).toFixed(1)}% 的資料保留下來分析`,`原始 ${r.原始列數} 列`,
+   `<div class="stk"><i style="width:${ok/raw*100}%"></i><i class="o" style="width:${Math.max(.6,dup/raw*100)}%"></i><i class="hot" style="width:${Math.max(.6,q/raw*100)}%"></i></div><div class="vk three"><div><span>保留</span><b>${esc(r.清理後列數)}</b></div><div><span>重複，已移除</span><b>${esc(f0(dup))}</b></div><div><span>可疑，隔離待確認</span><b>${esc(r.隔離列數)}</b></div></div><h5>各類問題的筆數與處理方式</h5>`+
+   L.map(x=>row(x.問題.replace(/（.*）/,''),bar(pct(x.v,mx),x.c[0]),`${esc(x.列數)} 列 ${chip(x.c[1],x.c[0]=='hot'?'dn':'')}`)).join(''),[['b','修正'],['g','標記'],['o','移除'],['hot','隔離']])},
+ get_decision_history(r){if(!r.紀錄.length)return card('還沒有決策紀錄','採納 Agent 的加開方案後按「記錄這個決策」，再填入實際延誤率','');
+  const mx=Math.max(...r.紀錄.flatMap(h=>[V(h.預測風險),V(h.實際延誤率)||0]),1);
+  return card(`過去的實際延誤平均比預測${V(r.平均落差)>0?'高':'低'} ${String(r.平均落差).replace(/^[+−-]/,'')}`,`建議目標延誤風險：${r.建議目標延誤風險}`,r.紀錄.map(h=>{const p=V(h.預測風險),a=V(h.實際延誤率);return row(h.日期+(h.範例?'（範例）':''),`<div class="pair">${bar(pct(p,mx),'g')}${Number.isFinite(a)?bar(pct(a,mx),a>p?'hot':''):''}</div>`,`預測 ${esc(h.預測風險)}，實際 ${esc(h.實際延誤率)}`,h.方案)}).join(''),[['g','預測風險'],['b','實際（未超過預測）'],['hot','實際（高於預測）']])}};
+function viz(ev){const out=[],cap=[],seen=new Set();for(const e of[...ev].reverse()){const k=e.工具+JSON.stringify(e.參數);if(e.工具=='simulate_capacity'){cap.unshift(e.結果);continue}if(seen.has(k)||!VIZ[e.工具])continue;seen.add(k);out.unshift([e.工具,e.結果])}
+ const ot=out.filter(o=>!(o[0]=='get_decision_history'&&!o[1].紀錄.length));if(ot.length||cap.length)out.splice(0,out.length,...ot);
+ const pos=out.findIndex(o=>o[0]=='get_forecast');if(cap.length)out.splice(pos<0?out.length:pos+1,0,['simulate_capacity',cap]);
+ return out.map(([k,r])=>{try{return VIZ[k](r)}catch(err){return''}}).join('')}
+// ---------- 原始資料表：把工具回傳的 JSON 依結構整理成表格 ----------
+const isObj=v=>v&&typeof v=='object'&&!Array.isArray(v),cv=v=>v===true?'是':v===false?'否':Array.isArray(v)?v.map(cv).join('、'):isObj(v)?Object.entries(v).map(([k,x])=>k+'：'+cv(x)).join('；'):String(v??'');
+const numc=v=>/^[−+\-]?(NT\$)?[\d,.]+( 萬)?%?( 個百分點| 筆| 件| 列)?$/.test(String(v).trim());
+const dte=v=>/^\d{4}-\d\d-\d\d/.test(String(v)),HN={指標:'本期',前期指標:'前期'};
+const tb=(head,rows)=>{const nc=head.map((_,i)=>i>0&&rows.length&&rows.every(r=>numc(r[i])||r[i]=='—'||r[i]===''));return`<div class="scroll"><table class="rtb"><thead><tr>${head.map((h,i)=>`<th class="${nc[i]?'n':''}">${esc(HN[h]||h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((c,i)=>`<td class="${nc[i]||(i&&numc(c))?'n':dte(c)?'d':''}">${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`};
+function rawTables(ev){return ev.map((e,ix)=>{const r=e.結果,sc=[],flat=[],parts=[];
+  for(const[k,v]of Object.entries(r)){if(Array.isArray(v)&&v.length&&v.every(isObj)){const cols=[...new Set(v.flatMap(Object.keys))];parts.push(`<h6>${esc(k)}</h6>`+tb(cols,v.map(o=>cols.map(c=>cv(o[c])))))}
+   else if(isObj(v)&&Object.values(v).length&&Object.values(v).every(isObj)){const cols=[...new Set(Object.values(v).flatMap(Object.keys))];parts.push(`<h6>${esc(k)}</h6>`+tb(['項目',...cols],Object.entries(v).map(([n,o])=>[n,...cols.map(c=>cv(o[c]))])))}
+   else if(isObj(v))flat.push([k,v]);else sc.push([k,cv(v)])}
+  // 欄位相同的物件併成一張表（例如本期指標、前期指標、變化）
+  const used=new Set();flat.forEach(([k,v],i)=>{if(used.has(i))return;const ks=Object.keys(v),grp=flat.map((f,j)=>[f,j]).filter(([f,j])=>!used.has(j)&&Object.keys(f[1]).every(x=>ks.includes(x)));grp.forEach(([,j])=>used.add(j));const names=grp.map(([f])=>f[0]);parts.unshift((names.length>1?'':`<h6>${esc(k)}</h6>`)+tb(['項目',...names],ks.map(x=>[x,...grp.map(([f])=>cv(f[1][x]??'—'))])))});
+  if(sc.length)parts.unshift(tb(['項目','數值'],sc));
+  const ps=Object.entries(e.參數||{}).filter(([,v])=>v!==''&&v!=null);
+  return`<section class="rt"><h5>${ix+1}. ${esc(T[e.工具]?.n||e.工具)}<code>${esc(e.工具)}</code></h5>${ps.length?`<p class="vs">參數：${ps.map(([k,v])=>esc(k+' = '+cv(v))).join('，')}</p>`:''}${parts.join('')}</section>`}).join('')}
+function sections(txt){const S={結論:[],依據:[],建議:[]};let cur='結論';for(const raw of String(txt).split('\n')){const l=raw.trim().replace(/^[#*\s]+/,''),h=l.replace(/[：:]\s*$/,'');if(S[h]){cur=h;continue}if(l)S[cur].push(l.replace(/^(・|•|-|\d+[.、）)])\s*/,''))}return S}
 // ---------- 執行 ----------
 let sample=null,busy=false,hist=[];
 if(window.claude?.use)claude.use('sample').then(s=>{if(s){sample=s;$('aiw').hidden=false}}).catch(()=>{});
@@ -244,11 +319,15 @@ async function ask(q,local){if(busy||!q.trim())return;busy=true;$('go').disabled
   catch(e){ev=[];plan=null;steps.textContent='';mode='離線決策流程（Claude 目前無法使用）';txt=null}}
  if(!txt)try{txt=localAgent(q,call,note)}catch(e){txt=e.message}
  A.textContent=txt;hist.push([q,txt]);
+ if(ev.length){const S=sections(txt),top=el('div','vh'),ch=el('div','vz'),act=el('div','va'),tx=el('details','vtx');
+  S.結論.forEach(l=>top.append(el('p','',l)));ch.innerHTML=viz(ev);
+  if(S.建議.length){act.append(el('h4','','建議怎麼做'));const ol=el('ol');S.建議.forEach(l=>ol.append(el('li','',l)));act.append(ol)}
+  tx.append(el('summary','','文字版回答（含全部依據）'));A.replaceWith(tx);tx.append(A);tx.before(top,ch,act)}
  if(ev.length)for(const[ok,t]of evaluate(txt,ev,plan))chk.append(el('li',ok?'ok':'no',(ok?'✓ ':'！ ')+t));
  Rr.append(el('small','','執行方式：'+mode));
  const pl=ev.filter(e=>e.工具=='simulate_capacity'&&(e.參數.weekday_add||e.參數.weekend_add)&&num(lateMax(e.結果).無法隔日出貨機率)<=BAD()).pop();
  if(pl){const w=lateMax(pl.結果),b=el('button','rec','記錄這個決策');b.type='button';b.onclick=()=>{HIST.push({id:Date.now(),saved:today(),q,wd:pl.參數.weekday_add||0,we:pl.參數.weekend_add||0,pred:num(w.無法隔日出貨機率),day:w.日期,actual:null});saveHist();b.disabled=true;b.textContent='已記錄，實際結果出來後請到「決策紀錄」填寫'};Rr.append(b)}
- if(ev.length){const d=el('details');d.append(el('summary','','查看工具回傳的原始資料'),el('pre','',JSON.stringify(ev,null,2)));Rr.append(d)}else if(!steps.children.length)note('沒有可用的資料來源，停止分析');
+ if(ev.length){const d=el('details','raw'),w=el('div'),cp=el('button','','複製原始 JSON');d.append(el('summary','','查看工具回傳的原始資料'));w.innerHTML=rawTables(ev);cp.type='button';cp.onclick=async()=>{try{await navigator.clipboard.writeText(JSON.stringify(ev,null,2));cp.textContent='已複製'}catch{cp.textContent='無法複製'}};d.append(w,cp);Rr.append(d)}else if(!steps.children.length)note('沒有可用的資料來源，停止分析');
  busy=false;$('go').disabled=false;if(!local)box.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
 $('form').onsubmit=e=>{e.preventDefault();const v=$('q').value;if(busy)return;$('q').value='';ask(v)};
 $('chips').innerHTML=['分析近期營運狀況','今天營運狀況如何？','下週訂單可能有多少？','哪張優惠券成效最好？','如果需求多 20%，出貨會延誤嗎？'].map(x=>`<button type="button">${x}</button>`).join('');$('chips').onclick=e=>{if(e.target.tagName=='BUTTON')ask(e.target.textContent)};

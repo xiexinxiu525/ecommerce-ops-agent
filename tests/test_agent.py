@@ -17,7 +17,7 @@ def open_page(br, init=None):
 def ask(g, q):
     n = g.locator(".qa").count(); g.fill("#q", q); g.click("#go"); g.wait_for_function(f"document.querySelectorAll('.qa').length=={n+1} && !document.querySelector('#go').disabled")
     a = g.locator(".qa").first
-    return a.locator(".steps .t b").all_inner_texts(), a.inner_text(), a.locator(".chk .no").count()
+    return a.locator(".steps .t b").all_inner_texts(), a.text_content(), a.locator(".chk .no").count()
 
 @pytest.mark.parametrize("q,tools", [
     ("今天營運狀況如何？", ["KPI 分析", "異常偵測"]),
@@ -81,3 +81,18 @@ def test_sample_history_and_export_import(br):
     g.click("#hcopy"); data = g.evaluate("JSON.stringify({rules:{risk:7},decisions:[{q:'<img src=x onerror=alert(1)>',wd:0,we:50,pred:6,actual:9}]})")
     g.click("#hclear"); g.locator("details:has(#hio) summary").click(); g.fill("#hio", data); g.click("#himp")
     assert g.locator("#hl .h").count() == 1 and g.input_value("#r_risk") == "7" and g.locator("#hl img").count() == 0 and not g.errors
+
+# ---------- v3.1.0：分析結果改成圖表 ----------
+@pytest.mark.parametrize("q,cards", [("資料品質如何", 1), ("下週訂單可能有多少？", 2), ("分析近期營運狀況", 6), ("哪張優惠券成效最好？", 1), ("訂單為什麼下降", 2)])
+def test_results_are_charts(br, q, cards):
+    g = open_page(br); ask(g, q); a = g.locator(".qa").first
+    assert a.locator(".vz .vc").count() >= cards and a.locator(".vh p").count() >= 1
+    assert a.locator(".vtx").get_attribute("open") is None            # 文字版預設收起
+    t = a.locator(".vz").text_content(); assert "NaN" not in t and "undefined" not in t and "Infinity" not in t
+
+def test_raw_data_is_tables(br):
+    g = open_page(br); ask(g, "分析近期營運狀況"); d = g.locator(".qa").first.locator(".raw")
+    d.locator("summary").click()
+    assert d.locator("pre").count() == 0 and d.locator(".rt").count() >= 6 and d.locator("table").count() >= 8
+    k = d.locator(".rt").first; assert "本期" in k.text_content() and "前期指標" not in k.text_content()
+    assert "[object Object]" not in d.text_content()
