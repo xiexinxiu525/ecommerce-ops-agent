@@ -52,3 +52,32 @@ def test_claude_failure_falls_back(br):
 
 def test_overview_does_not_mistake_operations_for_shipping_coupon(br):
     _, txt, _ = ask(open_page(br), "分析近期營運狀況"); assert "會員 8 折" in txt and "秋季全站" in txt
+
+# ---------- v2.1.0：店家規則與決策紀錄 ----------
+def save_rules(g, **kw):
+    for k, v in kw.items(): g.fill(f"#r_{k}", str(v))
+    g.click("#rsave")
+
+def test_rules_change_the_plan(br):
+    g = open_page(br); save_rules(g, risk=5); _, txt, bad = ask(g, "未來是否會有產能不足？"); print(txt)
+    assert "目標 5%" in txt and bad == 0 and "延誤風險上限 5%" in g.locator(".qa").first.inner_text()
+    g.reload(); g.wait_for_selector(".qa"); assert g.input_value("#r_risk") == "5"          # 重新整理後仍保留
+    g.click("#rreset"); assert g.input_value("#r_risk") == "10"
+
+def test_margin_rule_triggers_category_breakdown(br):
+    g = open_page(br); save_rules(g, margin=45); used, txt, _ = ask(g, "今天營運狀況如何？")
+    assert "通路與品類拆解" in used and "低於店家目標 45%" in txt
+
+def test_decision_is_recorded_and_tightens_next_plan(br):
+    g = open_page(br); ask(g, "未來是否會有產能不足？"); g.click(".qa .rec")
+    assert g.locator("#hl .h").count() == 1
+    g.fill("#hl input[type=number]", "15"); g.click("#hl .hf button >> text=儲存")
+    used, txt, bad = ask(g, "未來是否會有產能不足？"); print(txt)
+    assert used[0] == "決策紀錄" and "收緊為" in txt and bad == 0
+    _, txt2, _ = ask(g, "過去的決策效果如何？"); assert "1 筆有實際結果" in txt2 or "其中 1 筆有實際結果" in txt2
+
+def test_sample_history_and_export_import(br):
+    g = open_page(br); g.click("#hsample"); assert g.locator("#hl .h").count() == 2
+    g.click("#hcopy"); data = g.evaluate("JSON.stringify({rules:{risk:7},decisions:[{q:'<img src=x onerror=alert(1)>',wd:0,we:50,pred:6,actual:9}]})")
+    g.click("#hclear"); g.locator("details:has(#hio) summary").click(); g.fill("#hio", data); g.click("#himp")
+    assert g.locator("#hl .h").count() == 1 and g.input_value("#r_risk") == "7" and g.locator("#hl img").count() == 0 and not g.errors

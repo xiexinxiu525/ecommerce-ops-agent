@@ -105,7 +105,7 @@ def coupons(o, A):
         used = w[w.coupon == c["code"]]; N = len(T)
         res.append(dict(code=c["code"], name=c["name"], start=c["start"], end=c["end"], n_t=N, n_c=len(C),
             cr_t=(T.n > 0).mean(), cr_c=(C.n > 0).mean(), cr_diff=cv, used=len(used), used_revenue=used.revenue.sum(), used_profit=used.profit.sum(),
-            discount=used.discount.sum(), usage=used.customer_id.nunique()/N, aov=used.paid[used.ok].mean(), inc_orders=[x*N for x in od], inc_profit=[x*N for x in gp],
+            discount=used.discount.sum(), usage=used.customer_id.nunique()/N, disc_rate=used.discount.sum()/used.list_amount.sum(), aov=used.paid[used.ok].mean(), inc_orders=[x*N for x in od], inc_profit=[x*N for x in gp],
             verdict="賺" if gp[1] > 0 else "賠" if gp[2] < 0 else "未定"))
     return res
 
@@ -154,7 +154,7 @@ def run():
     def cube(t, k, names, cols): return {n: {c: t[t[k] == n].set_index("date")[c].reindex(y.index, fill_value=0).round().astype(int).tolist() for c in cols} for n in names}
     bb = bt[bt.model == fc["best"]]
     data = dict(days=days, channel=cube(dc, "channel", CH, NUM+["sessions"]), category=cube(oc, "category", list(CATS), NUM),
-        region=cube(rg, "region", REGIONS+["未知"], NUM), backlog=hb, capacity=CAPACITY, event=EVENT_TYPE, fc=fc, risk=risk, coupons=cp, anomalies=an, dq=dq,
+        region=cube(rg, "region", REGIONS+["未知"], NUM), rules=STORE_RULES, backlog=hb, capacity=CAPACITY, event=EVENT_TYPE, fc=fc, risk=risk, coupons=cp, anomalies=an, dq=dq,
         bt=dict(dates=[str(d.date()) for d in bb.date], actual=bb.actual.tolist(), pred=bb.pred.tolist()))
     (ROOT/"web"/"data.json").write_text(json.dumps(js(data), ensure_ascii=False, separators=(",", ":")))
     return data
