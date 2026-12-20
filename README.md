@@ -1,6 +1,6 @@
 # E-commerce Operations Analysis Agent
 
-電商營運分析與決策輔助 Agent　｜　v3.1.0　｜　[線上展示](https://xiexinxiu525.github.io/ecommerce-ops-agent/web/)　｜　[版本紀錄](CHANGELOG.md)
+電商營運分析與決策輔助 Agent　｜　v3.2.0　｜　[線上展示](https://xiexinxiu525.github.io/ecommerce-ops-agent/web/)　｜　[版本紀錄](CHANGELOG.md)
 
 > 作品展示，全部使用模擬資料。線上展示為離線模式（規則式判斷）；AI 自主判斷需在 Claude 中開啟。
 
@@ -32,6 +32,7 @@
 | v2.1 | 懂店家的 Agent | 可調整的店家規則、決策紀錄、用過去結果校正 |
 | v3.0 | 決策輔助 Agent | 整理定位：以解決上表痛點為目標，統一說明與版本 |
 | v3.1 | 看得懂的 Agent | 分析結果改用圖表、原始資料改成表格，完整文字收在可展開區塊（[詳細說明](CHANGELOG.md)） |
+| v3.2 | 會排優先順序的 Agent | 「今天該處理的事」改由 Agent 判斷，依店家規則挑選與排序 |
 
 ## 實際例子
 

@@ -96,3 +96,13 @@ def test_raw_data_is_tables(br):
     assert d.locator("pre").count() == 0 and d.locator(".rt").count() >= 6 and d.locator("table").count() >= 8
     k = d.locator(".rt").first; assert "本期" in k.text_content() and "前期指標" not in k.text_content()
     assert "[object Object]" not in d.text_content()
+
+# ---------- 今天該處理的事：由 Agent 判斷 ----------
+def test_todo_list_is_judged_by_agent(br):
+    g = open_page(br); it = g.locator("#iss article")
+    titles = it.locator("h3").all_inner_texts(); print(titles)
+    assert titles[0] == "耶誕檔期出貨延誤" and any("轉換率" in x for x in titles) and not any("毛利率" in x for x in titles)
+    assert "依據" in it.first.inner_text() and "Agent" in g.inner_text("#issm")
+    save_rules(g, risk=50, margin=45); titles2 = it.locator("h3").all_inner_texts(); print(titles2)
+    assert "耶誕檔期出貨延誤" not in titles2 and "毛利率低於目標" in titles2       # 規則改變，清單跟著改變
+    assert "延誤" not in g.inner_text("#head")
