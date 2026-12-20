@@ -1,6 +1,6 @@
 # E-commerce Operations Analysis Agent
 
-電商營運分析與決策輔助 Agent
+電商營運分析與決策輔助 Agent　｜　目前版本 **v2.0.0**，更新內容見 [CHANGELOG.md](CHANGELOG.md)
 
 把原始訂單變成每天可以採取行動的營運判斷：今天的 KPI 怎麼了、未來 7 天會來多少訂單、倉庫撐不撐得住、哪張優惠券真的賺錢。
 
