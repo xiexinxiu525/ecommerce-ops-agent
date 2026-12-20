@@ -1,16 +1,128 @@
-# E-commerce Operations Analysis Agent
+# 電商營運分析與決策輔助 Agent
 
-電商營運分析與決策輔助 Agent　｜　v3.2.0　｜　[線上展示](https://xiexinxiu525.github.io/ecommerce-ops-agent/web/)　｜　[版本紀錄](CHANGELOG.md)
+**會自己查資料、算給你看，每一步都能檢查的營運助理**
 
-> 作品展示，全部使用模擬資料。線上展示為離線模式（規則式判斷）；AI 自主判斷需在 Claude 中開啟。
+[**▶ 打開線上展示**](https://xiexinxiu525.github.io/ecommerce-ops-agent/web/)　｜　[下載簡報手冊（PPT）](docs/user-guide.pptx)　｜　[PDF 版](docs/user-guide.pdf)　｜　v3.2.0　｜　[版本紀錄](CHANGELOG.md)
 
-## 一分鐘看懂
+![網站首頁](docs/images/hero.png)
 
-用中文問營運問題，例如「未來會不會產能不足？」，Agent 會自己決定要查哪些資料、依結果決定下一步，最後用**結論、圖表、建議**呈現，不用讀長篇文字就能看懂。建議裡的數字都能追溯到計算結果，加開產能的方案也會先重新模擬，確認有效才提出。
+> 畫面皆為模擬資料。線上展示為規則式判斷；在 Claude 中開啟，可使用 AI 自主判斷。
 
-## 為什麼要做：現有工具的痛點
+## 誰適合使用
 
-我參考了幾個市面上的電商 AI 助理。它們各有強項，但也留下一些營運上的缺口：
+| 行業 | 職務 | 用途 |
+|---|---|---|
+| 電商品牌與網路商店 | 電商營運、店長與老闆 | 每天檢查營運狀況 |
+| 零售與連鎖通路 | 數據分析師 | 檔期前規劃出貨產能 |
+| 自有倉儲或委外物流的賣家 | 倉儲物流與行銷人員 | 檢討優惠券真實成效、追查異常原因 |
+
+## 補上現有工具的缺口
+
+| 常見工具的不足 | 這個系統 |
+|---|---|
+| 偏重行銷，很少管倉儲出貨 | **從訂單預測一路算到出貨延誤風險** |
+| 只看用券訂單，高估優惠券 | **用對照組算出真正多賺的毛利** |
+| 判斷標準一體適用 | **依每家店的規則判斷，並記住結果** |
+| AI 給答案，卻看不到怎麼算 | **公開判斷過程與原始資料** |
+
+<sub>依 Triple Whale、Amazon Seller Assistant、Shopify Sidekick 等公開資訊整理，部分為依產品定位推論；詳見下方〈參考的工具與痛點〉。</sub>
+
+## 由上往下，就是做決策的順序
+
+| 順序 | 區塊 | 回答的問題 |
+|---|---|---|
+| 1 | Agent 分析 | 我想問… |
+| 2 | 每日營運 | 今天好不好？ |
+| 3 | 待處理問題 | 先做哪件事？ |
+| 4 | 產能風險 | 出得完貨嗎？ |
+| 5 | 優惠券成效 | 券有賺嗎？ |
+| 6 | 店家規則與紀錄 | 照我的標準判斷 |
+| 7 | 當日拆解 | 錢從哪裡來？ |
+
+先問、先看全局 → 找出要處理的事 → 設定標準、看細節。
+
+---
+
+### 1. 有任何問題，直接問 Agent
+
+輸入問題，或點一個範例。Agent 會自己選工具、一步步查，最後用圖表給出結論與建議。
+
+![Agent 分析結果](docs/images/agent-charts.png)
+
+### 每一步都看得到，不是黑盒子
+
+| 判斷過程 | 分析結果 |
+|---|---|
+| ![判斷過程](docs/images/agent-steps.png) | ![加開方案比較](docs/images/agent-plan.png) |
+| 用了哪個工具、為什麼用 | 方案是否達標，一眼看懂 |
+
+點開「查看工具回傳的原始資料」，每個數字都列在表格裡，程式也會自動核對回答中的數字。
+
+![原始資料表格](docs/images/agent-raw.png)
+
+### 2. 每日營運：今天表現好不好
+
+6 個關鍵指標和前四週同星期比較，下方是歷史訂單與未來 7 天預測。
+
+![每日營運](docs/images/today.png)
+
+### 3. 待處理問題：先做哪件事
+
+Agent 自動挑出觸發店家規則的問題，依高、中、低排序，每件事附數字、依據與建議。
+
+![待處理問題](docs/images/issues.png)
+
+### 4. 產能風險：訂單出得完嗎
+
+算出每天無法隔日出貨的機率；拉滑桿試算加開產能，或一鍵算出最低加開量。
+
+![產能風險](docs/images/capacity.png)
+
+### 5. 優惠券成效：券到底有沒有賺
+
+和沒拿到券的對照組比較。會員 8 折券看起來賺 **NT$27.8 萬**，其實虧 **NT$20.9 萬**。
+
+![優惠券成效](docs/images/coupon.png)
+
+### 6. 店家規則與紀錄：照你的標準判斷
+
+7 項判斷標準自己設定；記錄決策與實際結果，過去低估風險時，下次自動更保守。
+
+![店家規則與紀錄](docs/images/rules.png)
+
+### 7. 當日拆解：營收從哪裡來
+
+各通路的營收與轉換率、各品類的營收與退款率。
+
+![當日拆解](docs/images/daily.png)
+
+---
+
+## 三步開始使用
+
+1. **打開網址：** https://xiexinxiu525.github.io/ecommerce-ops-agent/web/
+2. **點一個範例問題：** 看 Agent 怎麼一步步判斷
+3. **調整店家規則：** 換成你的標準，結果立即更新
+
+## 簡報手冊
+
+15 頁簡報，介紹系統的用途、區塊與使用方式，每頁附講稿備註。點圖片可放大。
+
+[下載 PPT](docs/user-guide.pptx)　｜　[下載 PDF](docs/user-guide.pdf)
+
+<table>
+<tr><td align="center" width="33%"><a href="docs/slides/slide-01.jpg"><img src="docs/slides/slide-01.jpg" alt="第 1 頁：封面"></a><br>1. 封面</td><td align="center" width="33%"><a href="docs/slides/slide-02.jpg"><img src="docs/slides/slide-02.jpg" alt="第 2 頁：誰適合使用"></a><br>2. 誰適合使用</td><td align="center" width="33%"><a href="docs/slides/slide-03.jpg"><img src="docs/slides/slide-03.jpg" alt="第 3 頁：補上現有工具的缺口"></a><br>3. 補上現有工具的缺口</td></tr>
+<tr><td align="center" width="33%"><a href="docs/slides/slide-04.jpg"><img src="docs/slides/slide-04.jpg" alt="第 4 頁：由上往下的決策順序"></a><br>4. 由上往下的決策順序</td><td align="center" width="33%"><a href="docs/slides/slide-05.jpg"><img src="docs/slides/slide-05.jpg" alt="第 5 頁：直接問 Agent"></a><br>5. 直接問 Agent</td><td align="center" width="33%"><a href="docs/slides/slide-06.jpg"><img src="docs/slides/slide-06.jpg" alt="第 6 頁：判斷過程"></a><br>6. 判斷過程</td></tr>
+<tr><td align="center" width="33%"><a href="docs/slides/slide-07.jpg"><img src="docs/slides/slide-07.jpg" alt="第 7 頁：原始資料"></a><br>7. 原始資料</td><td align="center" width="33%"><a href="docs/slides/slide-08.jpg"><img src="docs/slides/slide-08.jpg" alt="第 8 頁：每日營運"></a><br>8. 每日營運</td><td align="center" width="33%"><a href="docs/slides/slide-09.jpg"><img src="docs/slides/slide-09.jpg" alt="第 9 頁：待處理問題"></a><br>9. 待處理問題</td></tr>
+<tr><td align="center" width="33%"><a href="docs/slides/slide-10.jpg"><img src="docs/slides/slide-10.jpg" alt="第 10 頁：產能風險"></a><br>10. 產能風險</td><td align="center" width="33%"><a href="docs/slides/slide-11.jpg"><img src="docs/slides/slide-11.jpg" alt="第 11 頁：優惠券成效"></a><br>11. 優惠券成效</td><td align="center" width="33%"><a href="docs/slides/slide-12.jpg"><img src="docs/slides/slide-12.jpg" alt="第 12 頁：店家規則與紀錄"></a><br>12. 店家規則與紀錄</td></tr>
+<tr><td align="center" width="33%"><a href="docs/slides/slide-13.jpg"><img src="docs/slides/slide-13.jpg" alt="第 13 頁：當日拆解"></a><br>13. 當日拆解</td><td align="center" width="33%"><a href="docs/slides/slide-14.jpg"><img src="docs/slides/slide-14.jpg" alt="第 14 頁：三步開始使用"></a><br>14. 三步開始使用</td><td align="center" width="33%"><a href="docs/slides/slide-15.jpg"><img src="docs/slides/slide-15.jpg" alt="第 15 頁：結尾"></a><br>15. 結尾</td></tr>
+</table>
+
+---
+
+# 開發者說明
+
+## 參考的工具與痛點
 
 | 參考對象 | 痛點 | 這個專案的做法 | 怎麼做到 | 解決程度 |
 |---|---|---|---|---|
@@ -23,37 +135,11 @@
 
 痛點中標示「推論」的，是我依產品定位做的判斷，不是該公司公布的資訊。
 
-## 從 v1 到 v3 改了什麼
-
-| 版本 | 定位 | 主要改變 |
-|---|---|---|
-| v1.0 | 營運分析儀表板 | KPI、7 天預測、產能模擬、優惠券對照組、異常偵測、單步問答 |
-| v2.0 | 分析 Agent | 自己選工具、依結果決定下一步、檢查數字與方案、經驗證的建議 |
-| v2.1 | 懂店家的 Agent | 可調整的店家規則、決策紀錄、用過去結果校正 |
-| v3.0 | 決策輔助 Agent | 整理定位：以解決上表痛點為目標，統一說明與版本 |
-| v3.1 | 看得懂的 Agent | 分析結果改用圖表、原始資料改成表格，完整文字收在可展開區塊（[詳細說明](CHANGELOG.md)） |
-| v3.2 | 會排優先順序的 Agent | 「今天該處理的事」改由 Agent 判斷，依店家規則挑選與排序 |
-
-## 實際例子
-
-問「為什麼最近可能會出現產能不足？」，Agent 會：
-
-1. 查訂單變化：平常日訂單持平，所以不是成長造成的。
-2. 看預測：12/20 預測 878 筆，當天產能只有 480 件。
-3. 模擬積壓：有 50% 機率無法隔日出貨。
-4. 試算並驗證：週末每天加開 120 件，風險降到 9%，符合店家上限 10%，才寫進建議。
-
-如果決策紀錄顯示過去的實際延誤比預測高，Agent 會收緊目標，建議更多的加開量。
-
 ## 還沒做到的
 
 - 使用模擬資料，沒有真實店家驗證，也沒有串接蝦皮、momo 等平台。
 - 店家規則與決策紀錄存在使用者自己的瀏覽器，不會跨裝置同步。
 - 線上展示只有規則式判斷；AI 自主判斷需要在 Claude 中開啟。
-
----
-
-把原始訂單變成每天可以採取行動的營運判斷：今天的 KPI 怎麼了、未來 7 天會來多少訂單、倉庫撐不撐得住、哪張優惠券真的賺錢。
 
 > 全部為模擬資料，固定亂數種子，可完整重現。退款升高與 App 轉換率下滑是刻意埋入的事件，用來驗證偵測邏輯。
 
